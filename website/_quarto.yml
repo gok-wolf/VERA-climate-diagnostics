@@ -1,14 +1,14 @@
 project:
   type: website
-  output-dir: ../docs
+  output-dir: _site
 
 website:
   title: "VERA"
-  description: "Variable Ecological Restriction Analysis"
-  site-url: https://gok-wolf.github.io/VERA-climate-diagnostics/
-  repo-url: https://github.com/gok-wolf/VERA-climate-diagnostics
-  repo-actions: [edit, issue]
-  search: true
+  site-url: "[suspicious link removed]"
+  repo-url: "[suspicious link removed]"
+  repo-actions: [issue]
+  page-navigation: true
+
   navbar:
     left:
       - href: index.md
@@ -16,28 +16,24 @@ website:
       - href: workflow.md
         text: Workflow
       - href: tutorial.md
-        text: Sitta tutorial
+        text: Tutorial
       - href: outputs.md
-        text: Output guide
+        text: Outputs
       - href: reproducibility.md
         text: Reproducibility
     right:
       - icon: github
-        href: https://github.com/gok-wolf/VERA-climate-diagnostics
-        aria-label: GitHub
+        href: [suspicious link removed]
+        aria-label: GitHub repository
+
   page-footer:
-    left: "VERA development documentation"
-    right: "Development version 0.2.0-dev"
+    left: "VERA — Variable Ecological Restriction Analysis"
+    right: "Built with Quarto"
 
 format:
   html:
     theme: cosmo
     css: styles.css
     toc: true
-    toc-depth: 3
-    code-fold: true
-    code-tools: true
-    link-external-newwindow: true
-
-execute:
-  freeze: auto
+    html-math-method: mathjax
+    lightbox: true

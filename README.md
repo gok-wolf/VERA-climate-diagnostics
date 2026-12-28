@@ -1,138 +1,66 @@
 # VERA: Variable Ecological Restriction Analysis
 
-**VERA** is an occurrence-calibrated framework for mapping climatic departure
-from a species' occupied environmental reference. It separates five questions
-that are often compressed into a single surface:
+**Variable Ecological Restriction Analysis (VERA)** is an occurrence-calibrated diagnostic tool that maps how strongly local climate departs from a species' occupied reference. Using only occurrence records and gridded climate predictors, Core VERA answers four separate questions at every pixel:
 
-- Where does a pixel sit relative to the occupied climatic reference?
-- How strong is its climatic departure?
-- Which predictor carries the leading signal, and is that lead unique?
-- Does the departure arise above or below the reference?
-- Do directional VRS and covariance-aware Mahalanobis geometry agree?
+1. **Magnitude** — How strongly do local conditions depart from the species' occupied climatic reference (`mean_vrs`, `max_vrs`, `vpi`)?
+2. **Identity** — Which predictor carries the leading signal (`primary_unique_restrictor`, `secondary_unique_restrictor`)?
+3. **Direction** — Does the departure lie above (**TooHigh**) or below (**TooLow**) the occurrence mean?
+4. **Resolution** — Is that leading predictor uniquely resolved, or do multiple predictors tie at the score cap (`primary_resolution`, `cap_status`)?
 
-> **Interpretive boundary:** VERA is a diagnostic and hypothesis-generating
-> framework. It does not estimate occurrence probability, habitat suitability,
-> physiological tolerance, demographic performance or causal range limitation.
+> **Interpretive boundary:** VERA maps empirical climatic departure from an occurrence-derived reference. It does **not** estimate occurrence probability, habitat suitability, physiological tolerance, demographic performance or causal range limits.
 
-## Project links
+---
+
+## Documentation & tutorial website
 
 | Resource | Link |
-|---|---|
-| Illustrated tutorial | **[Open the complete *Sitta krueperi* tutorial](https://gok-wolf.github.io/VERA-climate-diagnostics/tutorial.html)** |
-| Documentation website | [Open the VERA website](https://gok-wolf.github.io/VERA-climate-diagnostics/) |
-| Scientific contact | [botanical24@gmail.com](mailto:botanical24@gmail.com) |
+|:---------|:-----|
+| **Documentation home** | [Open the VERA website](https://gok-wolf.github.io/VERA-climate-diagnostics/) |
+| **Illustrated tutorial (*Sitta krueperi*)** | [Open the Core VERA tutorial](https://gok-wolf.github.io/VERA-climate-diagnostics/tutorial.html) |
+| **Workflow & formula path** | [Workflow]([suspicious link removed]) |
+| **Output guide** | [Output guide]([suspicious link removed]) |
 
-## Explore the illustrated tutorial
+---
 
-The complete worked example uses *Sitta krueperi* (Krüper's nuthatch) and covers
-occurrence preparation, 19- and 36-predictor analyses, asymmetric calibration,
-continuous climatic-departure surfaces, tie-aware attribution, directional
-diagnostics and VRS–Mahalanobis comparison.
+## Repository structure (Core VERA)
 
-### ➡️ [OPEN THE ILLUSTRATED VERA TUTORIAL](https://gok-wolf.github.io/VERA-climate-diagnostics/tutorial.html)
+- `scripts/01_envirem_generation.R` — Generates 17 continuous ENVIREM predictors from monthly climate rasters (optional, for the 36-predictor profile).
+- `scripts/02_occurrence_preparation.R` — Cleans occurrence coordinates (domain check, pixel-level thinning, optional spatial-outlier screen).
+- `scripts/core_vera_attribution_module.R` — Frozen pixel-level Core VERA attribution engine.
+- `scripts/canonical_predictor_dictionary.csv` — Fixed predictor codes for the 19- and 36-predictor profiles.
+- `scripts/core_vera_single_species.R` — Single-species Core VERA driver (**19 predictors**, masked).
+- `scripts/core_vera_single_species_36.R` — Single-species Core VERA driver (**36 predictors**, masked).
+- `scripts/core_vera_render.R` — Read-only renderer creating PNG maps and top-12 predictor legends from completed Core outputs.
+- `website/` — Quarto source files and figures for the documentation website.
 
-The first guide shows how VERA's diagnostic families fit together. Click the
-image to open the tutorial.
+*(Full-extent `_no_shape` variants are also supported when you do not wish to mask rasters to a regional polygon.)*
 
-<p align="center">
-  <a href="https://gok-wolf.github.io/VERA-climate-diagnostics/tutorial.html">
-    <img src="./website/figures/vera-method-reading-workflow.png"
-         alt="Complete VERA diagnostic architecture from occurrence-derived calibration to bounded interpretation"
-         width="900">
-  </a>
-</p>
-
-The second guide reorganises the outputs around five questions asked when
-reading an individual landscape pixel.
-
-<p align="center">
-  <a href="https://gok-wolf.github.io/VERA-climate-diagnostics/tutorial.html">
-    <img src="./website/figures/vera-pixel-reading-guide.png"
-         alt="Five-question reading guide for interpreting a VERA pixel"
-         width="900">
-  </a>
-</p>
-
-## Tutorial workflow
-
-```text
-Climate rasters ──> WorldClim + ENVIREM predictor profiles
-Occurrence data ──> domain cleaning ──> pixel-level thinning
-                              │
-                              v
-                 independent 19- and 36-predictor VERA runs
-                              │
-                              v
-             core outputs ──> directional and agreement add-ons
-                              │
-                              v
-                    ecologically bounded interpretation
-```
-
-## Repository contents
-
-| Script | Purpose |
-|---|---|
-| `scripts/01_envirem_generation.R` | Generates the retained ENVIREM climatic predictors. |
-| `scripts/02_occurrence_preparation.R` | Applies the documented occurrence-preparation workflow. |
-| `scripts/03_vera_19.R` | Runs the complete 19-predictor profile. |
-| `scripts/04_vera_19_36.R` | Runs independent 19- and 36-predictor profiles. |
-| `scripts/05_render_core_outputs.R` | Renders the core VERA output family. |
-| `scripts/06_render_addons.R` | Renders directional and cross-geometry add-ons. |
-| `scripts/07_vera_species_interpreter.R` | Generates evidence-bound species summaries, alerts, review products and paired profile-sensitivity outputs. |
-| `scripts/08_render_mahalanobis_tiers.R` | Optionally renders occurrence-partition and Mahalanobis tier-calibration figures with a profile-specific `README_08.txt`. |
-| `scripts/09_render_response_curve_panels.R` | Optionally renders Top-6 native-unit density and asymmetric-transformation panels with `README_09.txt`. |
-| `scripts/10_render_top10_response_summaries.R` | Optionally renders Top-10 density and aligned-reference ridge galleries with `README_10.txt`. |
-
-The 36-predictor profile contains 19 WorldClim bioclimatic variables and 17
-continuous ENVIREM variables. The bounded discrete count
-`monthCountByTemp10` is not included in this profile.
+---
 
 ## Quick start
 
-1. Review the input-data and path requirements in the tutorial.
-2. Edit the user configuration block at the beginning of the selected script.
-3. Run the paired tutorial:
+1. Prepare a cleaned occurrence CSV (`longitude`, `latitude` in WGS84; minimum 20 complete-case records) and aligned predictor GeoTIFFs (`Bio1`–`Bio19`, plus 17 ENVIREM rasters for the 36-predictor profile).
+2. Install the required R packages: `terra` and `dplyr` (plus `envirem` if generating ENVIREM layers, and `ggplot2` / `tidyterra` / `sf` / `scales` for rendering maps).
+3. Open `scripts/core_vera_single_species.R` (19 predictors) or `scripts/core_vera_single_species_36.R` (36 predictors), update the input/output paths, and run:
 
 ```r
-source("scripts/04_vera_19_36.R")
+source("scripts/core_vera_single_species_36.R")
 ```
 
-4. Render the completed outputs:
+4. Optionally render ready-to-view PNG maps under `renders/core/`:
 
 ```r
-source("scripts/05_render_core_outputs.R")
-source("scripts/06_render_addons.R")
+source("scripts/core_vera_render.R")
 ```
 
-5. Generate the evidence-bound interpretation products:
+---
 
-```r
-source("scripts/07_vera_species_interpreter.R")
-```
+## Reproducibility and status
 
-6. Run optional publication renderers when required:
+Each Core VERA run writes to a fresh, empty output directory and produces **17 Core GeoTIFF rasters**, **10 Core CSV tables**, `sessionInfo.txt`, and `RUN_COMPLETE.txt`, together with MD5 checksums for the driver, frozen attribution module and canonical predictor dictionary. See `website/reproducibility.md` for full details.
 
-```r
-source("scripts/08_render_mahalanobis_tiers.R")
-source("scripts/09_render_response_curve_panels.R")
-source("scripts/10_render_top10_response_summaries.R")
-```
-
-## Reproducibility and project status
-
-This repository is under active development. Run-specific configuration,
-session information, code checksums and output inventories are written by the
-analysis pipeline. See `REPRODUCIBILITY.md`, `EXPECTED_OUTPUTS.md` and
-`RELEASE_CHECKLIST.md` before preparing a release or archived dataset.
-
-Manuscript citation details, a permanent repository DOI and final licensing
-information will be added with the first formal release.
+---
 
 ## Contact
 
-Questions and scientific correspondence:
-[botanical24@gmail.com](mailto:botanical24@gmail.com)
-
-Issues and reproducibility reports may also be submitted through the repository
-issue tracker.
+Questions, feedback and reproducibility reports may be submitted through the GitHub issue tracker or by email at [botanical24@gmail.com](mailto:botanical24@gmail.com).

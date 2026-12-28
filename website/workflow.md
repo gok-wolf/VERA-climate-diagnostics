@@ -1,69 +1,88 @@
 ---
 title: "Workflow"
+subtitle: "From climate rasters and occurrence records to Core VERA outputs"
+toc: true
+lightbox: true
 ---
 
 ## Overview
 
+Running Core VERA on a species requires three simple stages:
+
+1. **Prepare inputs** — Align your climate rasters (19 or 36 predictors) and clean your occurrence coordinates (`longitude`, `latitude`).
+2. **Run Core VERA** — Execute a single-species driver script to compute all 17 Core rasters and summary CSV tables.
+3. **Render maps (optional)** — Run the read-only renderer to produce ready-to-view PNG maps and colour keys without modifying any analytical output.
+
 ```text
-Monthly climate data
-        +--> ENVIREM generation
-
-Occurrence records
-        +--> Domain cleaning
-        +--> Pixel-level thinning
-        +--> Documented geographic isolation
-
-        +--> 19-predictor VERA
-        +--> 36-predictor VERA
-
-        +--> Core renderer
-        +--> Add-on renderer
-        +--> Species Interpreter
+Monthly climate data  ──► 01_envirem_generation.R (optional, for 36 predictors)
+Occurrence records    ──► 02_occurrence_preparation.R
+                                │
+                                ▼
+             Core VERA (19 or 36 predictors)
+             core_vera_single_species.R / _36.R
+             + core_vera_attribution_module.R
+                                │
+                                ▼
+             17 Core rasters + 10 Core CSV tables
+                                │
+                                ▼
+             core_vera_render.R (read-only PNG maps)
 ```
 
-## Environmental predictors
+---
 
-`01_envirem_generation.R` prepares the seventeen retained ENVIREM predictors
-from monthly climate rasters. All layers must share one CRS, resolution,
-extent, origin and cell alignment. The bounded discrete variable
-`monthCountByTemp10` is not included in the 36-predictor tutorial profile.
+## Stage 1 — Climate predictors
 
-## Occurrence preparation
+Core VERA supports two predefined predictor profiles:
 
-`02_occurrence_preparation.R` removes points outside the raster domain and
-retains at most one occurrence per analysis-grid cell. A documented geographic
-isolation stage then prepares the final tutorial occurrence table. These steps
-define the empirical occupied reference and should be reported explicitly.
+- **19-predictor profile (`Bio1`–`Bio19`):** Uses the standard 19 WorldClim bioclimatic variables.
+- **36-predictor profile (`Bio1`–`Bio19` + 17 ENVIREM):** Adds 17 continuous ENVIREM climatic variables generated from monthly precipitation and temperature rasters with `01_envirem_generation.R` (omitting `monthCountByTemp10`).
 
-## VERA analysis
+All predictor rasters must share the exact same coordinate reference system (CRS), spatial resolution, extent and pixel alignment.
 
-`04_vera_19_36.R` runs independent 19- and 36-predictor analyses. Each profile
-has its own complete-case filtering, asymmetric calibration, climatic-core
-partition, covariance-aware Mahalanobis companion geometry and add-on
-diagnostics. Results from the two predictor profiles are not combined into one
-composite surface.
+---
 
-## Rendering and interpretation
+## Stage 2 — Occurrence preparation
 
-`05_render_core_outputs.R` and `06_render_addons.R` translate completed VERA
-outputs into the core and add-on figure families without changing the
-underlying rasters or consolidated diagnostic tables.
+Because Core VERA builds its climatic reference directly from your retained occurrence records, data quality matters. `02_occurrence_preparation.R` applies three transparent cleaning steps:
 
-`07_vera_species_interpreter.R` provides a separate evidence-bound
-post-analysis layer. It produces species briefs, alerts, evidence tables,
-interpretation-status rasters and occurrence-review products. When both
-profiles are selected, it also produces the 19-versus-36 sensitivity report.
+1. **Domain cleaning** — Removes points falling outside valid raster cells (e.g. sea or `NA` pixels).
+2. **Spatial thinning** — Reduces sampling clustering so densely surveyed sites do not dominate the reference statistics.
+3. **Geographic-isolation screen** — Optionally flags and removes extreme spatial outliers (for example, the most distant 3% in geographic space) when enough records remain.
 
-## Optional publication graphics
+---
 
-The following scripts are optional and do not alter canonical VERA outputs:
+## Stage 3 — Running Core VERA
 
-- `08_render_mahalanobis_tiers.R` — dedicated occurrence-partition and
-  Mahalanobis tier-calibration figures;
-- `09_render_response_curve_panels.R` — Top-6 native-unit density and
-  asymmetric-transformation panels;
-- `10_render_top10_response_summaries.R` — Top-10 density and aligned-optimum
-  ridge galleries.
+Choose the driver that matches your predictor set:
 
-These graphics may be supplied according to the research question,
-Supplementary Information plan and journal requirements.
+- **`core_vera_single_species.R`** — Runs Core VERA with the **19-predictor** profile.
+- **`core_vera_single_species_36.R`** — Runs Core VERA with the **36-predictor** profile.
+
+*(Full-extent `_no_shape` variants are also available if you do not want to clip rasters to a study-area polygon.)*
+
+Open the script, update the input paths (your occurrence CSV, predictor raster folder, and output folder), and run it. Both drivers call the same frozen attribution engine (`core_vera_attribution_module.R`) and fixed parameter set, writing 17 Core GeoTIFF rasters, 10 Core CSV tables and two run records.
+
+---
+
+## Stage 4 — Read-only map rendering
+
+Once Core VERA finishes, **`core_vera_render.R`** reads the completed output directory and creates presentation-ready PNG maps, top-12 predictor legends and occurrence partition plots under `renders/core/`. It never alters the underlying analytical GeoTIFFs.
+
+---
+
+## Under the hood: step-by-step formula path
+
+If you want to see exactly how occurrence values become VRS scores, distinct levels, restrictor identities and resolution classes, click any panel below to enlarge it.
+
+### Part 1 — Inputs, asymmetric reference scales and predictor scores
+
+![Core VERA formula path — Part 1: inputs, directional breadths and capped predictor scores.](figures/vera_formula_path_part1.svg){fig-alt="Step-by-step Core VERA mathematical workflow, Part 1: occurrence reference, directional breadths and asymmetric squared scores." width="100%"}
+
+### Part 2 — Valid pixels, magnitude and distinct score levels
+
+![Core VERA formula path — Part 2: valid-pixel coverage, VRS/VPI magnitude and distinct score levels.](figures/vera_formula_path_part2.svg){fig-alt="Step-by-step Core VERA mathematical workflow, Part 2: valid analytical domain, mean/max VRS, VPI and distinct score levels L1-L3." width="100%"}
+
+### Part 3 — Restrictor attribution, direction, resolution and Core outputs
+
+![Core VERA formula path — Part 3: Primary, Secondary, TooHigh/TooLow attribution, runner-up proximity and the 17 Core outputs.](figures/vera_formula_path_part3.svg){fig-alt="Step-by-step Core VERA mathematical workflow, Part 3: tie-aware attribution, resolution classes, cap status and final 17 Core rasters." width="100%"}

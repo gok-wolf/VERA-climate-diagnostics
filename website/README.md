@@ -1,130 +1,28 @@
-# VERA: Variable Ecological Restriction Analysis
+# VERA Documentation Website
 
-**VERA** is an occurrence-calibrated framework for mapping climatic departure
-from a species' occupied environmental reference. It separates five questions
-that are often compressed into a single surface:
+This directory contains the **Quarto** source files for the **Core VERA** documentation and tutorial website.
 
-- Where does a pixel sit relative to the occupied climatic reference?
-- How strong is its climatic departure?
-- Which predictor carries the leading signal, and is that lead unique?
-- Does the departure arise above or below the reference?
-- Do directional VRS and covariance-aware Mahalanobis geometry agree?
+## Site structure
 
-> **Interpretive boundary:** VERA is a diagnostic and hypothesis-generating
-> framework. It does not estimate occurrence probability, habitat suitability,
-> physiological tolerance, demographic performance or causal range limitation.
+- `_quarto.yml` — Quarto project configuration, navigation bar and HTML/MathJax/lightbox settings.
+- `styles.css` — Custom CSS styling for the site.
+- `index.md` — Home page (Core VERA overview, four diagnostic questions, quick start and mind map).
+- `workflow.md` — Three-stage Core VERA workflow and step-by-step visual formula path.
+- `tutorial.md` — Illustrated *Sitta krueperi* worked example and 5-minute adaptation guide.
+- `outputs.md` — Guide to the 17 Core rasters, 10 Core CSV tables and frequently asked questions.
+- `reproducibility.md` — Frozen defaults, MD5 verification and archiving standards.
+- `figures/` — Site banner, predictor inventory, Core VERA SVG diagrams (`vera_mind_map.svg`, `vera_formula_path_part1–3.svg`) and tutorial figures (`Figure_1.png`–`Figure_4.png`).
 
-## Explore the illustrated tutorial
+## Local preview and rendering
 
-The complete worked example uses *Sitta krueperi* (Krüper's nuthatch) and covers
-occurrence preparation, 19- and 36-predictor analyses, asymmetric calibration,
-continuous climatic-departure surfaces, tie-aware attribution, directional
-diagnostics and VRS–Mahalanobis comparison.
+Run these commands from inside the `website/` directory (or pass `website` from the repository root):
 
-### [Open the illustrated VERA tutorial](https://gok-wolf.github.io/VERA-climate-diagnostics/tutorial.html)
+```bash
+# Live local preview
+quarto preview
 
-The first guide shows how VERA's diagnostic families fit together. Click the
-image to open the tutorial.
-
-<p align="center">
-  <a href="https://gok-wolf.github.io/VERA-climate-diagnostics/tutorial.html">
-    <img src="website/figures/vera-method-reading-workflow.png"
-         alt="Complete VERA diagnostic architecture from occurrence-derived calibration to bounded interpretation"
-         width="900">
-  </a>
-</p>
-
-The second guide reorganises the outputs around five questions asked when
-reading an individual landscape pixel.
-
-<p align="center">
-  <a href="https://gok-wolf.github.io/VERA-climate-diagnostics/tutorial.html">
-    <img src="website/figures/vera-pixel-reading-guide.png"
-         alt="Five-question reading guide for interpreting a VERA pixel"
-         width="900">
-  </a>
-</p>
-
-## Tutorial workflow
-
-```text
-Climate rasters ──> WorldClim + ENVIREM predictor profiles
-Occurrence data ──> domain cleaning ──> pixel-level thinning
-                              │
-                              v
-                 independent 19- and 36-predictor VERA runs
-                              │
-                              v
-             core outputs ──> directional and agreement add-ons
-                              │
-                              v
-                    ecologically bounded interpretation
+# Build the static site into _site/
+quarto render
 ```
 
-## Repository contents
-
-| Script | Purpose |
-|---|---|
-| `scripts/01_envirem_generation.R` | Generates the retained ENVIREM climatic predictors. |
-| `scripts/02_occurrence_preparation.R` | Applies the documented occurrence-preparation workflow. |
-| `scripts/03_vera_19.R` | Runs the complete 19-predictor profile. |
-| `scripts/04_vera_19_36.R` | Runs independent 19- and 36-predictor profiles. |
-| `scripts/05_render_core_outputs.R` | Renders the core VERA output family. |
-| `scripts/06_render_addons.R` | Renders directional and cross-geometry add-ons. |
-| `scripts/07_vera_species_interpreter.R` | Generates evidence-bound species summaries, alerts, review products and paired profile-sensitivity outputs. |
-| `scripts/08_render_mahalanobis_tiers.R` | Optionally renders occurrence-partition and Mahalanobis tier-calibration figures. |
-| `scripts/09_render_response_curve_panels.R` | Optionally renders Top-6 native-unit density and asymmetric-transformation panels. |
-| `scripts/10_render_top10_response_summaries.R` | Optionally renders Top-10 density and aligned-optimum ridge galleries. |
-
-The 36-predictor profile contains 19 WorldClim bioclimatic variables and 17
-continuous ENVIREM variables. The bounded discrete count
-`monthCountByTemp10` is not included in this profile.
-
-## Quick start
-
-1. Review the input-data and path requirements in the tutorial.
-2. Edit the user configuration block at the beginning of the selected script.
-3. Run the paired tutorial:
-
-```r
-source("scripts/04_vera_19_36.R")
-```
-
-4. Render the completed outputs:
-
-```r
-source("scripts/05_render_core_outputs.R")
-source("scripts/06_render_addons.R")
-```
-
-5. Generate the evidence-bound interpretation products:
-
-```r
-source("scripts/07_vera_species_interpreter.R")
-```
-
-6. Run optional publication renderers when required:
-
-```r
-source("scripts/08_render_mahalanobis_tiers.R")
-source("scripts/09_render_response_curve_panels.R")
-source("scripts/10_render_top10_response_summaries.R")
-```
-
-## Reproducibility and project status
-
-This repository is under active development. Run-specific configuration,
-session information, code checksums and output inventories are written by the
-analysis pipeline. See `REPRODUCIBILITY.md`, `EXPECTED_OUTPUTS.md` and
-`RELEASE_CHECKLIST.md` before preparing a release or archived dataset.
-
-Manuscript citation details, a permanent repository DOI and final licensing
-information will be added with the first formal release.
-
-## Contact
-
-Questions and scientific correspondence:
-[botanical24@gmail.com](mailto:botanical24@gmail.com)
-
-Issues and reproducibility reports may also be submitted through the repository
-issue tracker.
+The rendered site is published to GitHub Pages via `.github/workflows/publish_pages.yml`.

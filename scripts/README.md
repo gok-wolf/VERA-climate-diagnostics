@@ -1,66 +1,23 @@
-# VERA tutorial scripts
+# VERA Scripts
 
-These scripts form the executable *Sitta krueperi* tutorial and post-analysis
-workflow.
+This directory contains the **Core VERA** analytical pipeline, preprocessing helpers, canonical predictor dictionary and read-only map renderer.
 
-| Order | Script | Status | Purpose |
-|---:|---|---|---|
-| 1 | `01_envirem_generation.R` | Preprocessing | Generate the seventeen retained ENVIREM predictor layers. |
-| 2 | `02_occurrence_preparation.R` | Preprocessing | Clean and spatially thin occurrence records. |
-| 3 | `03_vera_19.R` | Canonical profile | Run the complete 19-predictor VERA profile. |
-| 4 | `04_vera_19_36.R` | Primary tutorial | Run independent 19- and 36-predictor VERA profiles. |
-| 5 | `05_render_core_outputs.R` | Core renderer | Render core VERA maps and plots. |
-| 6 | `06_render_addons.R` | Add-on renderer | Render directional and cross-geometry add-ons. |
-| 7 | `07_vera_species_interpreter.R` | Post-analysis interpreter | Generate evidence-bound species summaries, diagnostic alerts, predictor tables, interpretation rasters, occurrence-review outputs and, when both profiles are selected, the 19-versus-36 profile-sensitivity report. |
-| 8 | `08_render_mahalanobis_tiers.R` | Optional renderer | Render occurrence-partition and empirical Mahalanobis tier-calibration figures for the 19- and/or 36-predictor profile. |
-| 9 | `09_render_response_curve_panels.R` | Optional renderer | Export Top-6 anchor annotations and rapidly render native-unit density and asymmetric Z2 panels for the 19- and/or 36-predictor profile. |
-| 10 | `10_render_top10_response_summaries.R` | Optional renderer | Render Top-10 native-unit density galleries and aligned-optimum ridge summaries for the 19- and/or 36-predictor profile. |
+## Execution order
 
-## Species Interpreter modes
+| Step / File | Role | Profile |
+|:------------|:-----|:--------|
+| `01_envirem_generation.R` | Generate 17 continuous ENVIREM predictors from monthly climate rasters | Preprocessing (optional, for 36 predictors) |
+| `02_occurrence_preparation.R` | Domain cleaning, pixel-level thinning and geographic-isolation screen | Preprocessing |
+| `03_core_vera_single_species_no_shape.R` | Single-species Core VERA run without a polygon mask | 19 predictors (full extent) |
+| `04_core_vera_single_species_36_no_shape.R` | Single-species Core VERA run without a polygon mask | 36 predictors (full extent) |
+| `05_core_vera_single_species.R` | Single-species Core VERA run with a study-area shapefile mask | 19 predictors (masked) |
+| `06_core_vera_single_species_36.R` | Single-species Core VERA run with a study-area shapefile mask | 36 predictors (masked) |
+| `core_vera_attribution_module.R` | Frozen pixel-level Core VERA attribution engine (MD5-verified by drivers) | Shared engine |
+| `canonical_predictor_dictionary.csv` | Fixed integer codes and names for the 19- and 36-predictor sets | Shared dictionary |
+| `core_vera_render.R` | Read-only renderer creating PNG maps and top-12 colour keys under `renders/core/` | Post-run renderer |
 
-Script 7 is one shared implementation; separate copies are not required. Set
-`profiles_to_run` in its configuration block to choose the desired mode:
+## Notes
 
-```r
-profiles_to_run = 19L          # 19-predictor profile only
-profiles_to_run = 36L          # 36-predictor profile only
-profiles_to_run = c(19L, 36L)  # both profiles plus paired sensitivity
-```
-
-The interpreter reads completed VERA outputs but does not modify any canonical
-VRS, Mahalanobis, tier, attribution or add-on product.
-
-## Optional figure scripts
-
-Scripts 8, 9 and 10 are convenience renderers. They are not required to run
-VERA and do not define new diagnostic calculations.
-
-- Script 8 preserves the earlier Mahalanobis calibration story as an optional
-  two-panel figure family and writes a profile-specific `README_08.txt` beside
-  the exported figures.
-- Script 9 produces individual response-curve panels and a machine-readable
-  annotation table for the most frequent Primary Stressors, and writes
-  `README_09.txt` under `Images/optional_response_curves/`.
-- Script 10 produces compact gallery figures for readers who want a rapid
-  overview of native-unit and standardized predictor profiles, and writes
-  `README_10.txt` under `Images/optional_response_summaries/`.
-
-All new optional graphics use Arial throughout. Each optional renderer accepts
-`19L`, `36L`, or both profiles through its `profiles_to_run` configuration.
-Scripts 9 and 10 should be run after Script 5 because they use
-`vera_pixel_counts_primary_assigned.csv` to identify the leading predictors.
-
-```r
-source("scripts/07_vera_species_interpreter.R")
-source("scripts/08_render_mahalanobis_tiers.R")
-source("scripts/09_render_response_curve_panels.R")
-source("scripts/10_render_top10_response_summaries.R")
-```
-
-## Editing rule
-
-The scripts retain explicit local path settings. Edit those paths before
-running the tutorial on another computer.
-
-Do not silently modify released scripts. Record executable changes with a new
-version, checksum and changelog entry, and regenerate every affected output.
+- **Do not edit `core_vera_attribution_module.R` or `canonical_predictor_dictionary.csv`.** Drivers verify their MD5 checksums before running attribution.
+- For the *Sitta krueperi* tutorial (whose Türkiye rasters are already clipped), use **`03_core_vera_single_species_no_shape.R`** or **`04_core_vera_single_species_36_no_shape.R`**.
+- Edit only the `job_cfg` (or `cfg`) block at the top of the driver or renderer script to point to your own occurrence CSV, predictor raster folder and output folder.

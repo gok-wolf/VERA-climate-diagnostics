@@ -1,19 +1,17 @@
 #!/usr/bin/env Rscript
 
-# Parse-only smoke test. This confirms that the repository scripts are present
+# Parse-only smoke test. Confirms that Core VERA repository scripts are present
 # and syntactically readable without executing analyses or requiring input data.
 
 expected_scripts <- c(
   "scripts/01_envirem_generation.R",
   "scripts/02_occurrence_preparation.R",
-  "scripts/03_vera_19.R",
-  "scripts/04_vera_19_36.R",
-  "scripts/05_render_core_outputs.R",
-  "scripts/06_render_addons.R",
-  "scripts/07_vera_species_interpreter.R",
-  "scripts/08_render_mahalanobis_tiers.R",
-  "scripts/09_render_response_curve_panels.R",
-  "scripts/10_render_top10_response_summaries.R"
+  "scripts/03_core_vera_single_species_no_shape.R",
+  "scripts/04_core_vera_single_species_36_no_shape.R",
+  "scripts/05_core_vera_single_species.R",
+  "scripts/06_core_vera_single_species_36.R",
+  "scripts/core_vera_attribution_module.R",
+  "scripts/core_vera_render.R"
 )
 
 missing_scripts <- expected_scripts[!file.exists(expected_scripts)]
@@ -29,6 +27,7 @@ for (script in expected_scripts) {
 required_repository_files <- c(
   "README.md",
   "REPRODUCIBILITY.md",
+  "scripts/canonical_predictor_dictionary.csv",
   "metadata/script_manifest.csv",
   "metadata/data_manifest.csv",
   "website/_quarto.yml"
