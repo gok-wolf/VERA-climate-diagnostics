@@ -33,7 +33,7 @@ job_cfg <- list(
   continent = "turkiye",
   predictor_profiles = 36L,
   output_base = "C:/VERA/Results_Core",
-  driver_file = "C:/VERA/scripts/core_vera_single_species_36_no_shape.R",
+  driver_file = "C:/VERA/scripts/04_core_vera_single_species_36_no_shape.R",
   module_file = "C:/VERA/scripts/core_vera_attribution_module.R",
   dictionary_file = "C:/VERA/scripts/canonical_predictor_dictionary.csv",
 

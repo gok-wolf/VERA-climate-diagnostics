@@ -29,7 +29,7 @@ You can adapt this tutorial to any species with three simple ingredients:
 
 1. **An occurrence CSV** with at least `longitude` and `latitude` columns (WGS84, decimal degrees) and at least **20 complete-case records**.
 2. **Aligned climate rasters** — either the **19 WorldClim bioclimatic GeoTIFFs** (`Bio1`–`Bio19`) or the **36-predictor stack** (19 WorldClim + 17 ENVIREM GeoTIFFs).
-3. **A single-species driver script** — open `core_vera_single_species.R` (19 predictors) or `core_vera_single_species_36.R` (36 predictors), edit the input/output paths at the top, and run it in R (`terra` and `dplyr` packages required).
+3. **A single-species driver script** — open `03_core_vera_single_species_no_shape.R` (19 predictors) or `04_core_vera_single_species_36_no_shape.R` (36 predictors), edit the input/output paths at the top, and run it in R (`terra` and `dplyr` packages required). To clip the rasters to a study-area polygon, use `05_core_vera_single_species.R` or `06_core_vera_single_species_36.R` and set `shape_file`.
 
 The rest of this tutorial walks through a complete worked example for *Sitta krueperi* (Krüper's Nuthatch) so you can see every step and learn how to read the resulting maps.
 
@@ -76,10 +76,12 @@ All rasters must share the exact same CRS, pixel size, extent and grid alignment
 
 Open the single-species driver for your chosen profile:
 
-- `scripts/core_vera_single_species.R` (19 predictors)
-- `scripts/core_vera_single_species_36.R` (36 predictors)
+- `scripts/03_core_vera_single_species_no_shape.R` (19 predictors)
+- `scripts/04_core_vera_single_species_36_no_shape.R` (36 predictors)
 
-Both scripts call the same frozen attribution engine (`core_vera_attribution_module.R`) and canonical predictor dictionary (`canonical_predictor_dictionary.csv`) with fixed defaults ($n_{\min} = 5$, $k = 10$, cap $C = 16$, tolerance $\tau = 10^{-12}$, minimum valid fraction $0.50$).
+The Türkiye rasters are already clipped, so this example needs no polygon mask. To clip the rasters to a study-area polygon, use `05_core_vera_single_species.R` or `06_core_vera_single_species_36.R` and set `shape_file`.
+
+All four drivers call the same frozen attribution engine (`core_vera_attribution_module.R`) and canonical predictor dictionary (`canonical_predictor_dictionary.csv`) with fixed defaults ($n_{\min} = 5$, $k = 10$, cap $C = 16$, tolerance $\tau = 10^{-12}$, minimum valid fraction $0.50$).
 
 Each run writes into a **fresh, empty directory** and produces:
 

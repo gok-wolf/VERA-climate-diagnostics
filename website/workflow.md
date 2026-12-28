@@ -19,7 +19,7 @@ Occurrence records    ──► 02_occurrence_preparation.R
                                 │
                                 ▼
              Core VERA (19 or 36 predictors)
-             core_vera_single_species.R / _36.R
+             single-species driver (scripts 03–06)
              + core_vera_attribution_module.R
                                 │
                                 ▼
@@ -56,12 +56,12 @@ Because Core VERA builds its climatic reference directly from your retained occu
 
 Choose the driver that matches your predictor set:
 
-- **`core_vera_single_species.R`** — Runs Core VERA with the **19-predictor** profile.
-- **`core_vera_single_species_36.R`** — Runs Core VERA with the **36-predictor** profile.
+- **`03_core_vera_single_species_no_shape.R`** — Runs Core VERA with the **19-predictor** profile.
+- **`04_core_vera_single_species_36_no_shape.R`** — Runs Core VERA with the **36-predictor** profile.
 
-*(Full-extent `_no_shape` variants are also available if you do not want to clip rasters to a study-area polygon.)*
+*(To clip the rasters to a study-area polygon, use `05_core_vera_single_species.R` or `06_core_vera_single_species_36.R` and set `shape_file`.)*
 
-Open the script, update the input paths (your occurrence CSV, predictor raster folder, and output folder), and run it. Both drivers call the same frozen attribution engine (`core_vera_attribution_module.R`) and fixed parameter set, writing 17 Core GeoTIFF rasters, 10 Core CSV tables and two run records.
+Open the script, update the input paths (your occurrence CSV, predictor raster folder, and output folder), and run it. All four drivers call the same frozen attribution engine (`core_vera_attribution_module.R`) and fixed parameter set, writing 17 Core GeoTIFF rasters, 10 Core CSV tables and two run records.
 
 ---
 

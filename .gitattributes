@@ -1,2 +1,3 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Keep LF line endings on every computer. The drivers and the checksum test
+# compare exact file bytes, so Windows line endings (CRLF) would break them.
+* text=auto eol=lf

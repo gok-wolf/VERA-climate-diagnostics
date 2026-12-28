@@ -45,10 +45,10 @@
 
 1. Prepare a cleaned occurrence CSV (`longitude`, `latitude` in WGS84; minimum 20 complete-case records) and aligned predictor GeoTIFFs (`Bio1`–`Bio19`, plus 17 ENVIREM rasters for the 36-predictor profile).
 2. Install the required R packages: `terra` and `dplyr` (plus `envirem` if generating ENVIREM layers, and `ggplot2` / `tidyterra` / `sf` / `scales` for rendering maps).
-3. Open `scripts/core_vera_single_species.R` (19 predictors) or `scripts/core_vera_single_species_36.R` (36 predictors), update the input/output paths, and run:
+3. Open `scripts/03_core_vera_single_species_no_shape.R` (19 predictors) or `scripts/04_core_vera_single_species_36_no_shape.R` (36 predictors), update the input/output paths, and run:
 
 ```r
-source("scripts/core_vera_single_species_36.R")
+source("scripts/04_core_vera_single_species_36_no_shape.R")
 ```
 
 4. Optionally render ready-to-view PNG maps under `renders/core/`:

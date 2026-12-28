@@ -39,7 +39,7 @@ The diagram below summarises how Core VERA moves from occurrence records and cli
 You do not need complex modelling pipelines to run Core VERA on your own species:
 
 1. **Prepare your inputs** — A table of occurrence coordinates (`longitude`, `latitude`) and aligned climate rasters (the 19 WorldClim bioclimatic variables or the 36-predictor WorldClim + ENVIREM stack).
-2. **Run Core VERA** — Open a single-species driver script (`core_vera_single_species.R` for 19 predictors or `core_vera_single_species_36.R` for 36 predictors), set your file paths, and run it.
+2. **Run Core VERA** — Open a single-species driver script (`03_core_vera_single_species_no_shape.R` for 19 predictors or `04_core_vera_single_species_36_no_shape.R` for 36 predictors), set your file paths, and run it.
 3. **Explore the outputs** — Inspect the 17 Core GeoTIFF rasters, 10 Core CSV tables, and ready-to-view presentation maps produced by the read-only renderer (`core_vera_render.R`).
 
 ## Where to go next
