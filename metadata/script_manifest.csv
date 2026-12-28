@@ -7,4 +7,4 @@ script_order,repository_path,source_file,role,canonical_status,sha256
 6,scripts/06_core_vera_single_species_36.R,core_vera_single_species_36.R,Run single-species Core VERA with polygon mask (36 predictors),profile-specific canonical,853c20dfaba6d808cfeb8b479e8e9bc145d538ebfd8c439c2ad952b1c95cf5b2
 7,scripts/core_vera_attribution_module.R,core_vera_attribution_module.R,Frozen pixel-level Core VERA attribution engine,frozen core module,ff735dbc5e62d5ca6c6b7cd9de4ce2c5366cfe490641f728f85ad65fbe1e8ccf
 8,scripts/canonical_predictor_dictionary.csv,canonical_predictor_dictionary.csv,Canonical 19- and 36-predictor dictionary,frozen dictionary,84b4959088d71dcac0ed2d24921fd45a606a0a704d41ade5f14b3c5ba72a23e9
-9,scripts/core_vera_render.R,core_vera_render.R,Render Core VERA PNG maps and top-12 legends (read-only),renderer,18f46bb347afdfd33def70c8a67767988c3017796c33129b1e9bc6a3b973c65b
+9,scripts/core_vera_render.R,core_vera_render.R,Render Core VERA PNG maps and top-12 legends (read-only),renderer,e0dd234fd686a8881a77a4fbfdebfaf07afe4e05c88ac8bfcf2f2f3334eb3f58

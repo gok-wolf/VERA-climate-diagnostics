@@ -38,30 +38,15 @@ cfg <- list(
     "+x_0=0 +y_0=0 +datum=WGS84 +units=m"
   ),
   camera_padding = c(left = 0.08, right = 0.08, bottom = 0.35, top = 0.08),
-  # NULL checks these supported layouts:
+  # run_dir = NULL checks these supported layouts:
   #   canonical single-species:
   #     <output_root>/<species_label>_<profile>_outputs/<species_code>_<profile>
   #   legacy single-species:
   #     <output_root>/<species_code>_<profile>
   # Supply an explicit path only when none of these conventions applies.
-  run_dir = NULL,
-  dictionary_file =
-    "C:/VERA/04_study_codes/canonical_predictor_dictionary.csv",
-
-  # Optional boundary used only for the camera, outline and presentation mask.
-  # Set to NULL to render the complete raster extent without a vector boundary.
-  shape_file = "C:/VERA/03_shapes/north_america/north_america.shp",
-  shape_name_field = "name",
-  focus_names = c(
-    "Yukon", "British Columbia", "Idaho", "Montana", "Wyoming", "Colorado",
-    "Alaska", "Northwest Territories", "Ontario", "Maine", "New Brunswick",
-    "Saskatchewan", "Manitoba", "Minnesota", "Wisconsin"
-  ),
-  render_crs = paste(
-    "+proj=laea +lat_0=50 +lon_0=-100",
-    "+x_0=0 +y_0=0 +datum=WGS84 +units=m"
-  ),
-  camera_padding = c(left = 0.10, right = 0.10, bottom = 0.52, top = 0.11),
+  #
+  # shape_file is an optional boundary used only for the camera, outline and
+  # presentation mask. NULL renders the complete raster extent without one.
 
   # NULL resolves to <run_dir>/renders/core.
   render_dir = NULL,
@@ -527,7 +512,13 @@ render_categorical <- function(file, colours, title, explicit_levels = NULL,
   plot_colours <- colours
   if (!is.null(names(colours)) && !is.null(lev) && ncol(lev) >= 2L) {
     mapped <- unname(colours[as.character(lev[[2]])])
-    if (all(!is.na(mapped))) plot_colours <- mapped
+    if (all(!is.na(mapped))) {
+      # Bind every colour to its class code. terra::plot() thins a plain colour
+      # vector when some classes are absent from the map, which shifts colours
+      # to neighbouring classes and breaks the match with the colour keys.
+      terra::coltab(r) <- data.frame(value = lev[[1]], col = mapped)
+      plot_colours <- NULL
+    }
   }
   outputs <- output_pair(file)
   for (i in seq_along(outputs)) {
@@ -535,11 +526,16 @@ render_categorical <- function(file, colours, title, explicit_levels = NULL,
     open_png(outputs[i], with_legend)
     plg <- list(cex = 0.72)
     if (!is.null(legend_title)) plg$title <- legend_title
-    terra::plot(
-      r, type = "classes", col = plot_colours, axes = FALSE,
+    args <- list(
+      x = r, axes = FALSE,
       main = if (with_legend) title else "", maxcell = cfg$render_maxcell,
       legend = with_legend, plg = if (with_legend) plg else NULL
     )
+    if (!is.null(plot_colours)) {
+      args$type <- "classes"
+      args$col <- plot_colours
+    }
+    do.call(terra::plot, args)
     finish_map()
   }
   outputs

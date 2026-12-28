@@ -1,11 +1,11 @@
 project:
   type: website
-  output-dir: _site
+  output-dir: ../docs
 
 website:
   title: "VERA"
-  site-url: "[suspicious link removed]"
-  repo-url: "[suspicious link removed]"
+  site-url: "https://gok-wolf.github.io/VERA-climate-diagnostics/"
+  repo-url: "https://github.com/gok-wolf/VERA-climate-diagnostics"
   repo-actions: [issue]
   page-navigation: true
 
@@ -23,7 +23,7 @@ website:
         text: Reproducibility
     right:
       - icon: github
-        href: [suspicious link removed]
+        href: "https://github.com/gok-wolf/VERA-climate-diagnostics"
         aria-label: GitHub repository
 
   page-footer:
