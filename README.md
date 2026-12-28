@@ -17,19 +17,23 @@
 |:---------|:-----|
 | **Documentation home** | [Open the VERA website](https://gok-wolf.github.io/VERA-climate-diagnostics/) |
 | **Illustrated tutorial (*Sitta krueperi*)** | [Open the Core VERA tutorial](https://gok-wolf.github.io/VERA-climate-diagnostics/tutorial.html) |
-| **Workflow & formula path** | [Workflow]([suspicious link removed]) |
-| **Output guide** | [Output guide]([suspicious link removed]) |
+| **Workflow & formula path** | [Workflow](website/workflow.md) |
+| **Output guide** | [Output guide](website/outputs.md) |
 
 ---
 
 ## Repository structure (Core VERA)
 
+## Repository structure (Core VERA)
+
 - `scripts/01_envirem_generation.R` — Generates 17 continuous ENVIREM predictors from monthly climate rasters (optional, for the 36-predictor profile).
 - `scripts/02_occurrence_preparation.R` — Cleans occurrence coordinates (domain check, pixel-level thinning, optional spatial-outlier screen).
+- `scripts/03_core_vera_single_species_no_shape.R` — Single-species Core VERA driver (**19 predictors**, full raster extent, no polygon mask).
+- `scripts/04_core_vera_single_species_36_no_shape.R` — Single-species Core VERA driver (**36 predictors**, full raster extent, no polygon mask; used for the *Sitta krueperi* tutorial).
+- `scripts/05_core_vera_single_species.R` — Single-species Core VERA driver (**19 predictors**, masked to a study-area shapefile).
+- `scripts/06_core_vera_single_species_36.R` — Single-species Core VERA driver (**36 predictors**, masked to a study-area shapefile).
 - `scripts/core_vera_attribution_module.R` — Frozen pixel-level Core VERA attribution engine.
 - `scripts/canonical_predictor_dictionary.csv` — Fixed predictor codes for the 19- and 36-predictor profiles.
-- `scripts/core_vera_single_species.R` — Single-species Core VERA driver (**19 predictors**, masked).
-- `scripts/core_vera_single_species_36.R` — Single-species Core VERA driver (**36 predictors**, masked).
 - `scripts/core_vera_render.R` — Read-only renderer creating PNG maps and top-12 predictor legends from completed Core outputs.
 - `website/` — Quarto source files and figures for the documentation website.
 
