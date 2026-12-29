@@ -70,6 +70,11 @@ All rasters must share the exact same CRS, pixel size, extent and grid alignment
 
 > **Keep an audit trail:** Record how many points remain after each step so readers know how your empirical reference was built.
 
+![Records of Krüper's nuthatch kept after cleaning.](figures/occurrence_map.png){fig-alt="Map of Türkiye with dots showing the retained Sitta krueperi records." fig-align="center" width="85%"}
+
+**In plain words:** every dot is a place where the bird was recorded and kept after cleaning. These dots are all VERA knows about the species. It reads the climate at each dot, works out what is usual for the bird, and then measures how far every other pixel is from that.
+
+The larger, darker dots are the 10% of records with the highest Mean VRS: the bird was found there, but in a climate that is less typical for it. The colours are for display only; every record counts equally.
 ---
 
 ## Stage 3 — Running Core VERA
@@ -95,7 +100,7 @@ To generate ready-to-view PNG maps and top-12 predictor legends without touching
 
 ## Stage 4 — Reading the Core VERA figures
 
-The three figures below walk through the Core VERA outputs for *Sitta krueperi*: departure magnitude and runner-up proximity (`Figure_1.png`), unique restrictor identities (`Figure_2.png`), and tie multiplicity (`Figure_3.png`).
+The four figures below walk through the Core VERA outputs for *Sitta krueperi*: departure magnitude and runner-up proximity (`Figure_1.png`), unique restrictor identities (`Figure_2.png`), and tie multiplicity (`Figure_3.png`).
 
 ### 1. Magnitude, cap status and runner-up proximity
 
@@ -126,6 +131,18 @@ Multiplicity maps explain *why* blank (`NA`) areas appear in Figure 2:
 - **(a) $L_1$ equality-group size** — `1` marks pixels with a single unique Primary Restrictor; `2` to `5+` mark eastern areas where two or more predictors tie for the maximum score.
 - **(b) $L_2$ equality-group size** — Evaluated only where Primary is unique (`1 = unique`, `0 = no L2`, `2+ = unresolved`, `NA = unavailable` where Primary itself is tied).
 
+### 4. One clear leader, or a tie?
+
+![Primary and Secondary resolution, and TooHigh and TooLow multiplicity, for Sitta krueperi.](figures/Figure_4.png){fig-alt="Four maps of Türkiye showing where the Primary and Secondary identities are unique or tied, and how many predictors share the TooHigh and TooLow maximum."}
+
+**In plain words:** imagine a race at every pixel. The predictors are the runners, and the one that departs most from the species' usual climate finishes first.
+
+- **(a) Primary Resolution** — Is there one clear winner? `Unique` means yes. `Co-dominant` means two or more predictors finished level, so VERA names none of them.
+- **(b) Secondary Resolution** — Is there one clear runner-up? VERA asks this only where there is a clear winner; elsewhere the map shows `Primary unresolved`.
+- **(c) TooHigh multiplicity** — The same race, but only among predictors that are *higher* than usual for the species. `1` is a single leader, `2` to `5+` is a tie, and `0` means that nothing is higher than usual.
+- **(d) TooLow multiplicity** — The same race among predictors that are *lower* than usual.
+
+**Look at the east:** the TooHigh map in Figure 2 is mostly blank there because several predictors tie, not because the climate is typical for the species. The TooLow map still shows a single leader.
 ---
 
 ## Next steps
