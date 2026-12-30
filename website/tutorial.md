@@ -385,7 +385,7 @@ A red message can look frightening. But each of these messages protects us from 
 
 ## Stage 4 — Reading the Core VERA figures
 
-Now comes the pleasant part. A run makes 17 maps, and the four figures below show 16 of them. (The seventeenth, `valid_mask`, only marks the pixels with enough climate data.) A click on a figure makes it larger.
+Now comes the pleasant part. A run makes 17 maps, and the four figures below show 16 of them. (The seventeenth, `valid_mask`, only marks the pixels with enough climate data.) A click brings a figure to the front. A second click makes it larger, and then we can move it with the mouse. On a phone, we use two fingers.
 
 We read the maps in the order of the four questions: first *how different*, then *which predictor and on which side*, and at the end *how clear is the answer*.
 

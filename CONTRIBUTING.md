@@ -11,5 +11,8 @@ Before submitting a code change:
 4. update tests, checksums, documentation and the changelog;
 5. never replace a failed output silently.
 
-Changes to equations, tail calibration, tie handling, Mahalanobis geometry,
-empirical tiers or add-on definitions require explicit methodological review.
+Changes to the equations, the directional breadths, the score cap, the tie rules
+or the fixed settings require explicit methodological review.
+
+The page [Reproducibility](https://gok-wolf.github.io/VERA-climate-diagnostics/reproducibility.html#for-people-who-work-on-the-repository)
+lists the files that must be updated together with a script.

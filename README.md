@@ -17,12 +17,11 @@
 |:---------|:-----|
 | **Documentation home** | [Open the VERA website](https://gok-wolf.github.io/VERA-climate-diagnostics/) |
 | **Illustrated tutorial (*Sitta krueperi*)** | [Open the Core VERA tutorial](https://gok-wolf.github.io/VERA-climate-diagnostics/tutorial.html) |
-| **Workflow & formula path** | [Workflow](website/workflow.md) |
-| **Output guide** | [Output guide](website/outputs.md) |
+| **Workflow** (every step, with the formulas) | [Open the Workflow page](https://gok-wolf.github.io/VERA-climate-diagnostics/workflow.html) |
+| **Output guide** (17 maps and 10 tables) | [Open the Output guide](https://gok-wolf.github.io/VERA-climate-diagnostics/outputs.html) |
+| **Reproducibility** (fixed settings, checksums, sharing a run) | [Open the Reproducibility page](https://gok-wolf.github.io/VERA-climate-diagnostics/reproducibility.html) |
 
 ---
-
-## Repository structure (Core VERA)
 
 ## Repository structure (Core VERA)
 
@@ -36,15 +35,15 @@
 - `scripts/canonical_predictor_dictionary.csv` — Fixed predictor codes for the 19- and 36-predictor profiles.
 - `scripts/core_vera_render.R` — Read-only renderer creating PNG maps and top-12 predictor legends from completed Core outputs.
 - `website/` — Quarto source files and figures for the documentation website.
-
-*(Full-extent `_no_shape` variants are also supported when you do not wish to mask rasters to a regional polygon.)*
+- `EXPECTED_OUTPUTS.md` — The files that a complete run writes.
+- `CHANGELOG.md` — What changed, and when.
 
 ---
 
 ## Quick start
 
-1. Prepare a cleaned occurrence CSV (`longitude`, `latitude` in WGS84; minimum 20 complete-case records) and aligned predictor GeoTIFFs (`Bio1`–`Bio19`, plus 17 ENVIREM rasters for the 36-predictor profile).
-2. Install the required R packages: `terra` and `dplyr` (plus `envirem` if generating ENVIREM layers, and `ggplot2` / `tidyterra` / `sf` / `scales` for rendering maps).
+1. Prepare a cleaned occurrence CSV (columns `Longitude` and `Latitude` in WGS84; minimum 20 complete-case records) and aligned predictor GeoTIFFs (`Bio1`–`Bio19`, plus 17 ENVIREM rasters for the 36-predictor profile).
+2. Install the required R packages: `terra` and `dplyr` (plus `envirem` if you generate the ENVIREM layers). The map renderer needs only `terra`.
 3. Open `scripts/03_core_vera_single_species_no_shape.R` (19 predictors) or `scripts/04_core_vera_single_species_36_no_shape.R` (36 predictors), update the input/output paths, and run:
 
 ```r
@@ -61,7 +60,7 @@ source("scripts/core_vera_render.R")
 
 ## Reproducibility and status
 
-Each Core VERA run writes to a fresh, empty output directory and produces **17 Core GeoTIFF rasters**, **10 Core CSV tables**, `sessionInfo.txt`, and `RUN_COMPLETE.txt`, together with MD5 checksums for the driver, frozen attribution module and canonical predictor dictionary. See `website/reproducibility.md` for full details.
+Each Core VERA run writes to a fresh, empty output directory and produces **17 Core GeoTIFF rasters**, **10 Core CSV tables**, `sessionInfo.txt`, and `RUN_COMPLETE.txt`, together with MD5 checksums for the driver, frozen attribution module and canonical predictor dictionary. See the [Reproducibility page](https://gok-wolf.github.io/VERA-climate-diagnostics/reproducibility.html) for full details.
 
 ---
 
