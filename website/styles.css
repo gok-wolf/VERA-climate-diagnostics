@@ -1,6 +1,29 @@
-html {
-  font-size: 18px;
+/* =====================================================================
+   VERA website style
+
+   Main text: Arial, 14 pt (13 pt on a phone).
+   Small text (menu, captions, code, footer): never below 12 pt.
+
+   To change the size of the whole site, change only the two numbers
+   below. Everything else follows.
+
+   Note: Quarto sets its own size on ":root". A size on "html" has no
+   effect, so it has to be set on ":root" as well.
+   ===================================================================== */
+
+:root {
+  font-size: 14pt;
 }
+
+@media (max-width: 768px) {
+  :root {
+    font-size: 13pt;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Arial everywhere
+   --------------------------------------------------------------------- */
 
 body,
 p,
@@ -13,8 +36,53 @@ label,
 input,
 button,
 textarea,
+select,
+summary,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.title,
+.subtitle,
+.description,
+.quarto-title-meta,
+.navbar,
+.navbar-brand,
+.nav-link,
+#TOC,
+.toc-active,
+.sidebar-navigation,
+.dropdown-menu,
+.dropdown-item,
+.figure-caption,
+figcaption,
+.callout,
+blockquote,
+code,
+pre,
+kbd,
+samp,
+.sourceCode {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* ---------------------------------------------------------------------
+   Text
+   --------------------------------------------------------------------- */
+
+body,
+p,
+li,
+dd,
+dt,
+td,
+th,
+label,
+input,
+textarea,
 select {
-  font-family: Arial !important;
   color: #17202a;
   line-height: 1.65;
 }
@@ -29,9 +97,14 @@ h6,
 .subtitle,
 .quarto-title-meta,
 .description {
-  font-family: Arial !important;
   color: #0f1720;
   font-weight: 700;
+}
+
+.quarto-title-banner .title,
+.quarto-title-banner .subtitle,
+.quarto-title-banner .description {
+  color: #0f1720 !important;
 }
 
 .navbar,
@@ -42,35 +115,163 @@ h6,
 .sidebar-navigation,
 .dropdown-menu,
 .dropdown-item {
-  font-family: Arial !important;
   color: #17202a;
   font-weight: 600;
 }
 
 .figure-caption,
-figcaption,
-.callout,
-blockquote {
-  font-family: Arial !important;
-  color: #374151;
+figcaption {
+  color: #2b3644;
+  font-size: max(0.9rem, 12pt);
   font-weight: 500;
 }
 
-.figure-caption,
-figcaption {
-  font-size: 0.9rem;
+.quarto-figure-center figcaption {
+  text-align: center;
 }
 
-code,
-pre,
-kbd,
-samp,
-.sourceCode {
-  font-family: Arial !important;
+/* The menu on the right, and the line at the bottom of the page */
+#TOC .nav-link,
+.toc-actions,
+.toc-actions a,
+.toc-actions li,
+.nav-footer,
+.nav-footer p {
+  font-size: max(0.875rem, 12pt) !important;
 }
+
+/* File names and code. Long names may break, so that they fit on a phone. */
+p code,
+li code,
+td code,
+th code,
+summary code {
+  font-size: max(0.9em, 12pt);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+pre code,
+pre.sourceCode code {
+  font-size: max(0.875rem, 12pt);
+}
+
+/* Wide tables with small print */
+main.content .table-sm,
+main.content .table-sm td,
+main.content .table-sm th {
+  font-size: max(0.875rem, 12pt);
+}
+
+/* ---------------------------------------------------------------------
+   Examples and warnings (lines that start with ">")
+   --------------------------------------------------------------------- */
+
+main.content blockquote,
+main.content .blockquote {
+  margin: 1.3rem 0;
+  padding: 0.9rem 1.2rem;
+  border-left: 0.35rem solid #8a3d7c;
+  background-color: #faf4f9;
+  color: #17202a;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+main.content blockquote p {
+  color: #17202a;
+}
+
+main.content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------------
+   Formulas (Workflow page): a quiet box, easy to skip
+   --------------------------------------------------------------------- */
+
+main.content .formula {
+  margin: 1.2rem 0 1.6rem;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid #d5dce4;
+  border-radius: 0.4rem;
+  background-color: #f4f6f9;
+}
+
+main.content .formula::before {
+  content: "As a formula";
+  display: block;
+  color: #44525f;
+  font-size: max(0.9rem, 12pt);
+  font-weight: 700;
+}
+
+main.content .formula p {
+  margin-bottom: 0.4rem;
+  font-size: max(0.95rem, 12pt);
+}
+
+/* A long formula scrolls inside its box and never widens the page. */
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+/* ---------------------------------------------------------------------
+   Tables
+   --------------------------------------------------------------------- */
+
+main.content thead th {
+  background-color: #eceff4;
+  border-bottom: 2px solid #5b6b7b;
+  color: #0f1720;
+}
+
+main.content table {
+  margin-top: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ---------------------------------------------------------------------
+   Boxes that open with a click
+   --------------------------------------------------------------------- */
+
+main.content details {
+  margin: 1.3rem 0;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid #b9c4d0;
+  border-radius: 0.4rem;
+  background-color: #fbfcfe;
+}
+
+main.content summary {
+  color: #1c4a94;
+  cursor: pointer;
+}
+
+main.content details[open] > summary {
+  margin-bottom: 0.9rem;
+}
+
+/* ---------------------------------------------------------------------
+   Phones
+   --------------------------------------------------------------------- */
 
 @media (max-width: 768px) {
-  html {
-    font-size: 16.5px;
+  /* A picture uses the full width of a small screen. */
+  main.content figure img {
+    width: 100% !important;
+  }
+
+  main.content .formula {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+
+  main.content .table-sm td,
+  main.content .table-sm th {
+    padding-left: 0.15rem;
+    padding-right: 0.15rem;
   }
 }

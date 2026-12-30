@@ -38,16 +38,16 @@ The diagram below summarises how Core VERA moves from occurrence records and cli
 
 You do not need complex modelling pipelines to run Core VERA on your own species:
 
-1. **Prepare your inputs** — A table of occurrence coordinates (`longitude`, `latitude`) and aligned climate rasters (the 19 WorldClim bioclimatic variables or the 36-predictor WorldClim + ENVIREM stack).
+1. **Prepare your inputs** — A table of occurrence coordinates (with the columns `Longitude` and `Latitude`) and aligned climate rasters (the 19 WorldClim bioclimatic variables or the 36-predictor WorldClim + ENVIREM stack).
 2. **Run Core VERA** — Open a single-species driver script (`03_core_vera_single_species_no_shape.R` for 19 predictors or `04_core_vera_single_species_36_no_shape.R` for 36 predictors), set your file paths, and run it.
 3. **Explore the outputs** — Inspect the 17 Core GeoTIFF rasters, 10 Core CSV tables, and ready-to-view presentation maps produced by the read-only renderer (`core_vera_render.R`).
 
 ## Where to go next
 
-- **[Workflow & Step-by-Step Formula Path](workflow.md)** — How inputs flow through Core VERA, including the three-part visual formula guide.
-- **[Illustrated Tutorial (*Sitta krueperi*)](tutorial.md)** — A complete worked example from raw occurrences to mapped results.
-- **[Output Guide](outputs.md)** — What each Core raster and CSV table means and how to read them together.
-- **[Reproducibility](reproducibility.md)** — Frozen parameters, checksums and archiving standards.
+- **[Illustrated Tutorial (*Sitta krueperi*)](tutorial.md)** — The best place to start: a complete example in simple words, from the first record to the last map.
+- **[Workflow](workflow.md)** — Every stage and every step of the calculation: what happens, why, and the formula beside it.
+- **[Output Guide](outputs.md)** — What each of the 17 maps and 10 tables tells us, and how to read them together.
+- **[Reproducibility](reproducibility.md)** — Why the rules are fixed, how a run can be checked, and how to share it.
 
 ## Contact
 

@@ -5,13 +5,17 @@ This directory contains the **Quarto** source files for the **Core VERA** docume
 ## Site structure
 
 - `_quarto.yml` — Quarto project configuration, navigation bar and HTML/MathJax/lightbox settings.
-- `styles.css` — Custom CSS styling for the site.
+- `styles.css` — Fonts, sizes and colours of the whole site. The text size is set in one place, at the top of the file.
 - `index.md` — Home page (Core VERA overview, four diagnostic questions, quick start and mind map).
-- `workflow.md` — Three-stage Core VERA workflow and step-by-step visual formula path.
-- `tutorial.md` — Illustrated *Sitta krueperi* worked example and 5-minute adaptation guide.
-- `outputs.md` — Guide to the 17 Core rasters, 10 Core CSV tables and frequently asked questions.
-- `reproducibility.md` — Frozen defaults, MD5 verification and archiving standards.
-- `figures/` — Site banner, predictor inventory, Core VERA SVG diagrams (`vera_mind_map.svg`, `vera_formula_path_part1–3.svg`) and tutorial figures (`Figure_1.png`–`Figure_4.png`).
+- `workflow.md` — The four stages of a run, and the calculation in ten small steps with examples and formulas.
+- `tutorial.md` — Illustrated *Sitta krueperi* example in simple words: what we do, why we do it, and how to read every map.
+- `outputs.md` — Guide to the 17 Core rasters and 10 Core CSV tables, with frequently asked questions.
+- `reproducibility.md` — Fixed settings, fingerprints (MD5), run records, tests with other values and archiving.
+- `figures/` — All the pictures of the site:
+  - `vera-brand-banner.png`, `vera-predictor-inventory.png` and `vera_mind_map.svg`;
+  - `vera_workflow_path.svg` — the way from the records to the maps (Workflow page);
+  - `vera_formula_path_part1.svg` to `part3.svg` — the three formula sheets (Workflow page);
+  - `occurrence_map.png` and `Figure_1.png` to `Figure_4.png` — the tutorial figures.
 
 ## Local preview and rendering
 
@@ -21,8 +25,8 @@ Run these commands from inside the `website/` directory (or pass `website` from 
 # Live local preview
 quarto preview
 
-# Build the static site into _site/
+# Build the static site into docs/ at the repository root
 quarto render
 ```
 
-The rendered site is published to GitHub Pages via `.github/workflows/publish_pages.yml`.
+The rendered site is published to GitHub Pages via `.github/workflows/publish_pages.yml`. A push to `main` that changes a file in `website/` starts it.
